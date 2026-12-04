@@ -103,17 +103,17 @@
           },
           fontSize: {
             'display-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
-            'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
-            'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
-            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-            'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
-            'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
-            'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-            'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
-            'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
-            'mono-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
-            'mono-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-            'mono-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+            'body-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-sm': ['16px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'mono-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'mono-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'mono-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
           },
           transitionDuration: {
             'state-change': '120ms',
@@ -168,8 +168,7 @@
 </head>
 
 <body class="bg-dark-surface text-dark-on-surface font-body antialiased">
-  <div class="min-h-[884px] w-full max-w-md mx-auto px-xl py-2xl flex flex-col gap-xl"
-    data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-md mx-auto px-lg py-lg flex flex-col gap-md">
 
     <!-- Header -->
     <header class="flex items-center justify-between gap-md">
@@ -206,7 +205,7 @@
 
     <!-- Summary Banner: Tope por compra -->
     <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
-      class="w-full p-xl rounded-xl bg-dark-surface-container-low flex flex-col gap-md">
+      class="w-full px-lg py-md rounded-xl bg-dark-surface-container-low flex flex-col gap-xs">
       <header class="flex items-center justify-between gap-md">
         <div class="flex flex-col gap-xs flex-1">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Tope por
@@ -232,13 +231,10 @@
     <!-- Main: Nueva compra -->
     <main>
       <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
-        class="w-full p-xl rounded-xl bg-dark-surface-container-low flex flex-col gap-xl">
-        <header class="flex flex-col gap-xs">
+        class="w-full p-lg rounded-xl bg-dark-surface-container-low flex flex-col gap-md">
+        <header class="flex items-center justify-between gap-sm">
           <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Nueva
             compra</h2>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
-            Agrega cada producto con su cantidad o peso y precio; el total se suma automáticamente.
-          </p>
         </header>
 
         <!-- Lugar o descripción -->
@@ -272,29 +268,47 @@
         <div class="p-lg rounded-lg bg-dark-surface-container flex flex-col gap-md">
           <span class="font-label text-label-lg text-dark-on-surface">Agregar producto</span>
 
-          <label class="flex flex-col gap-xs w-full">
-            <span class="font-label text-label-sm text-dark-on-surface-variant">Nombre del producto</span>
-            <input id="input-item-name" type="text" placeholder="Ej. Jitomate saladet"
+          <div class="relative flex flex-col gap-xs w-full">
+            <label for="input-item-name" class="font-label text-label-sm text-dark-on-surface-variant">Nombre del
+              producto</label>
+            <input id="input-item-name" type="text" autocomplete="off" role="combobox" aria-autocomplete="list"
+              aria-expanded="false" aria-controls="item-suggestions" placeholder="Ej. Tomate"
               class="w-full px-lg py-sm rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md placeholder:text-dark-outline focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
-          </label>
-
-          <div class="grid grid-cols-2 gap-md">
-            <label class="flex flex-col gap-xs w-full">
-              <span class="font-label text-label-sm text-dark-on-surface-variant">Cantidad o peso</span>
-              <input id="input-item-qty" type="text" placeholder="Ej. 1.5 kg"
-                class="w-full px-lg py-sm rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md placeholder:text-dark-outline focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
-            </label>
-
-            <label class="flex flex-col gap-xs w-full">
-              <span class="font-label text-label-sm text-dark-on-surface-variant">Precio</span>
-              <div class="relative flex items-center">
-                <span aria-hidden="true"
-                  class="absolute left-md font-mono text-mono-md text-dark-on-surface-variant">S/</span>
-                <input id="input-item-price" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00"
-                  class="w-full pl-10 pr-md py-sm rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md tabular-nums placeholder:text-dark-outline focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
-              </div>
-            </label>
+            <ul id="item-suggestions" role="listbox" aria-label="Sugerencias de productos"
+              class="hidden absolute left-0 right-0 top-full mt-xs z-30 max-h-56 overflow-y-auto rounded-md bg-dark-surface-container-high border border-dark-outline-variant shadow-lg divide-y divide-dark-outline-variant/40">
+            </ul>
           </div>
+
+          <div
+            class="p-md rounded-md bg-dark-surface-container-low/60 border border-dark-outline-variant/50 flex flex-col gap-sm">
+            <label class="flex flex-col gap-xs w-full">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">Cantidad y unidad</span>
+              <input id="input-item-qty" type="number" inputmode="decimal" step="any" min="0.01" value="1"
+                placeholder="1"
+                class="w-full px-lg py-sm rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md tabular-nums placeholder:text-dark-outline focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <div id="unit-chips" class="grid grid-cols-4 gap-sm" role="radiogroup" aria-label="Unidad de medida">
+              <button type="button" data-unit="Unid." aria-checked="true" role="radio"
+                class="unit-chip py-sm px-xs rounded-md bg-dark-primary text-dark-on-primary font-label text-label-sm text-center transition-colors duration-state-change ease-state-change">Unid.</button>
+              <button type="button" data-unit="kg" aria-checked="false" role="radio"
+                class="unit-chip py-sm px-xs rounded-md bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm text-center transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">kg</button>
+              <button type="button" data-unit="g" aria-checked="false" role="radio"
+                class="unit-chip py-sm px-xs rounded-md bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm text-center transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">g</button>
+              <button type="button" data-unit="L" aria-checked="false" role="radio"
+                class="unit-chip py-sm px-xs rounded-md bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm text-center transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">L</button>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-xs w-full">
+            <span class="font-label text-label-sm text-dark-on-surface-variant">Precio total del producto</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true"
+                class="absolute left-md font-mono text-mono-md text-dark-on-surface-variant">S/</span>
+              <input id="input-item-price" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00"
+                class="w-full pl-10 pr-md py-sm rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-mono text-mono-md tabular-nums placeholder:text-dark-outline focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+            </div>
+          </label>
 
           <button id="btn-add-item" data-component-id="button-secondary" data-component-type="button"
             data-component-variant="secondary" type="button"
@@ -311,19 +325,19 @@
         <div class="flex flex-col gap-sm">
           <div class="flex items-center justify-between gap-sm">
             <span class="font-label text-label-lg text-dark-on-surface">Productos en esta compra</span>
-            <span id="draft-items-count" class="font-mono text-mono-sm tabular-nums text-dark-on-surface-variant">2
+            <span id="draft-items-count" class="font-mono text-mono-sm tabular-nums text-dark-on-surface-variant">0
               productos</span>
           </div>
           <ul id="draft-items-list" class="flex flex-col gap-sm"></ul>
           <p id="draft-items-empty"
-            class="hidden p-md rounded-md bg-dark-surface-container text-center font-body text-body-md text-dark-on-surface-variant">
+            class="hidden px-md py-sm rounded-md bg-dark-surface-container text-center font-body text-body-md text-dark-on-surface-variant">
             Aún no agregas productos. Añade el primero arriba.
           </p>
         </div>
 
         <!-- Live Total & Status Verdict Box -->
         <div id="live-verdict-box" role="status" aria-live="polite"
-          class="p-lg rounded-lg bg-dark-surface-container flex flex-col gap-sm transition-colors duration-surface-enter ease-surface-enter">
+          class="p-md rounded-lg bg-dark-surface-container flex flex-col gap-xs transition-colors duration-surface-enter ease-surface-enter">
           <div class="flex items-baseline justify-between gap-sm">
             <span class="font-label text-label-sm text-dark-on-surface-variant">Total de la compra</span>
             <span id="live-total-amount" class="font-mono text-mono-lg tabular-nums text-dark-on-surface">S/ 0.00</span>
@@ -587,9 +601,163 @@
         });
       });
 
+      const STORAGE_KEY_PRODUCTS = 'despensa_vicky_productos_v3';
+      const DEFAULT_PRODUCT_CATALOG = [
+        'Aceite vegetal', 'Aceitunas', 'Acelga', 'Ajo', 'Ají amarillo', 'Ají limo',
+        'Albahaca', 'Alverja', 'Apio', 'Arroz', 'Atún', 'Avena', 'Azúcar',
+        'Brócoli', 'Café', 'Camote', 'Carne molida', 'Carne de res', 'Cebolla blanca',
+        'Cebolla china', 'Cebolla roja', 'Cerdo', 'Choclo', 'Cilantro', 'Coliflor',
+        'Culantro', 'Durazno', 'Espinaca', 'Fideos', 'Frijoles', 'Galletas',
+        'Garbanzo', 'Harina', 'Huevos', 'Jamón', 'Jitomate', 'Leche', 'Lechuga',
+        'Lentejas', 'Limón', 'Mandarina', 'Mango', 'Mantequilla', 'Manzana',
+        'Mayonesa', 'Naranja', 'Olluco', 'Palta', 'Pan', 'Papa amarilla',
+        'Papa blanca', 'Papaya', 'Pepino', 'Pera', 'Pescado', 'Pimiento',
+        'Piña', 'Plátano', 'Pollo', 'Queso fresco', 'Quinua', 'Rabanito',
+        'Sal', 'Sandía', 'Sillao', 'Té', 'Tocino', 'Tomate', 'Tortillas',
+        'Trigo', 'Uva', 'Vainita', 'Vinagre', 'Yogurt', 'Yuca', 'Zanahoria', 'Zapallo'
+      ];
+
+      const itemSuggestions = document.getElementById('item-suggestions');
+      let activeSuggestionIndex = -1;
+
+      function normalizeText(str) {
+        return String(str || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .trim();
+      }
+
+      function getAllProducts() {
+        const saved = safeRead(STORAGE_KEY_PRODUCTS, []);
+        const merged = new Map();
+        DEFAULT_PRODUCT_CATALOG.forEach(p => merged.set(normalizeText(p), p));
+        if (Array.isArray(saved)) {
+          saved.forEach(p => {
+            if (p && typeof p === 'string') merged.set(normalizeText(p), p.trim());
+          });
+        }
+        return Array.from(merged.values()).sort((a, b) => a.localeCompare(b, 'es'));
+      }
+
+      function rememberProduct(name) {
+        const clean = name.trim();
+        if (!clean) return;
+        const saved = safeRead(STORAGE_KEY_PRODUCTS, []);
+        const list = Array.isArray(saved) ? saved : [];
+        const norm = normalizeText(clean);
+        const existsInDefault = DEFAULT_PRODUCT_CATALOG.some(p => normalizeText(p) === norm);
+        const existsInSaved = list.some(p => normalizeText(p) === norm);
+        if (!existsInDefault && !existsInSaved) {
+          list.push(clean);
+          safeWrite(STORAGE_KEY_PRODUCTS, list);
+        }
+      }
+
+      function hideSuggestions() {
+        itemSuggestions.classList.add('hidden');
+        itemSuggestions.innerHTML = '';
+        inputItemName.setAttribute('aria-expanded', 'false');
+        activeSuggestionIndex = -1;
+      }
+
+      function selectSuggestion(name) {
+        inputItemName.value = name;
+        hideSuggestions();
+        inputItemQty.focus();
+      }
+
+      function renderSuggestions() {
+        const query = normalizeText(inputItemName.value);
+        if (!query) {
+          hideSuggestions();
+          return;
+        }
+        const matches = getAllProducts().filter(p => normalizeText(p).startsWith(query)).slice(0, 8);
+        if (matches.length === 0) {
+          hideSuggestions();
+          return;
+        }
+
+        itemSuggestions.innerHTML = '';
+        activeSuggestionIndex = -1;
+        matches.forEach((product, idx) => {
+          const li = document.createElement('li');
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', 'false');
+          li.setAttribute('data-suggestion-idx', String(idx));
+          li.className = 'px-lg py-sm font-body text-body-md text-dark-on-surface cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container hover:text-dark-on-primary-container';
+          li.textContent = product;
+          li.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            selectSuggestion(product);
+          });
+          itemSuggestions.appendChild(li);
+        });
+        itemSuggestions.classList.remove('hidden');
+        inputItemName.setAttribute('aria-expanded', 'true');
+      }
+
+      function updateActiveSuggestion(items) {
+        items.forEach((el, idx) => {
+          const isActive = idx === activeSuggestionIndex;
+          el.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          el.className = isActive
+            ? 'px-lg py-sm font-body text-body-md bg-dark-primary-container text-dark-on-primary-container cursor-pointer'
+            : 'px-lg py-sm font-body text-body-md text-dark-on-surface cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container hover:text-dark-on-primary-container';
+        });
+      }
+
+      inputItemName.addEventListener('input', renderSuggestions);
+      inputItemName.addEventListener('focus', renderSuggestions);
+      inputItemName.addEventListener('blur', () => {
+        setTimeout(hideSuggestions, 120);
+      });
+      inputItemName.addEventListener('keydown', (e) => {
+        if (itemSuggestions.classList.contains('hidden')) return;
+        const items = Array.from(itemSuggestions.querySelectorAll('li'));
+        if (items.length === 0) return;
+
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          activeSuggestionIndex = (activeSuggestionIndex + 1) % items.length;
+          updateActiveSuggestion(items);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          activeSuggestionIndex = (activeSuggestionIndex - 1 + items.length) % items.length;
+          updateActiveSuggestion(items);
+        } else if (e.key === 'Enter' && activeSuggestionIndex >= 0) {
+          e.preventDefault();
+          selectSuggestion(items[activeSuggestionIndex].textContent);
+        } else if (e.key === 'Escape') {
+          hideSuggestions();
+        }
+      });
+
+      let selectedUnit = 'Unid.';
+
+      function setUnitChip(unit) {
+        selectedUnit = unit;
+        document.querySelectorAll('.unit-chip').forEach(c => {
+          const isMatch = c.getAttribute('data-unit') === unit;
+          c.setAttribute('aria-checked', isMatch ? 'true' : 'false');
+          c.className = isMatch
+            ? 'unit-chip py-sm px-xs rounded-md bg-dark-primary text-dark-on-primary font-label text-label-sm text-center transition-colors duration-state-change ease-state-change'
+            : 'unit-chip py-sm px-xs rounded-md bg-dark-surface-container-high text-dark-on-surface-variant font-label text-label-sm text-center transition-colors duration-state-change ease-state-change hover:text-dark-on-surface';
+        });
+      }
+
+      document.querySelectorAll('.unit-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setUnitChip(btn.getAttribute('data-unit'));
+        });
+      });
+
       btnAddItem.addEventListener('click', () => {
         const name = inputItemName.value.trim();
-        const qty = inputItemQty.value.trim() || '1 pza';
+        const rawQty = parseFloat(inputItemQty.value);
+        const validQty = !isNaN(rawQty) && rawQty > 0 ? rawQty : 1;
+        const qty = validQty + ' ' + selectedUnit;
         const price = parseFloat(inputItemPrice.value);
 
         if (!name || isNaN(price) || price <= 0) {
@@ -597,6 +765,8 @@
           return;
         }
         itemError.classList.add('hidden');
+        rememberProduct(name);
+        hideSuggestions();
 
         draftItems.push({
           id: 'd_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
@@ -606,7 +776,8 @@
         });
 
         inputItemName.value = '';
-        inputItemQty.value = '';
+        inputItemQty.value = '1';
+        setUnitChip('Unid.');
         inputItemPrice.value = '';
         inputItemName.focus();
         renderDraftItems();
